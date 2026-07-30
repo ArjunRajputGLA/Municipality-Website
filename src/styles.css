@@ -1,0 +1,393 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CITY OF MERIDIAN — "Civic Wayfinding" design system.
+ * Municipal signage, transit boards, notice boards. Hairlines, not shadows.
+ * Never hardcode a colour in a component; use the tokens below.
+ */
+
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-2xs: 13px;
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-base: 17px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 44px;
+  --text-4xl: 60px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-fog: var(--fog);
+  --color-paper: var(--paper);
+  --color-rule: var(--rule);
+  --color-on-ink: var(--on-ink);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 4px;
+
+  --ink: oklch(0.239 0.026 254.5);
+  --navy: oklch(0.377 0.093 254.9);
+  --green: oklch(0.451 0.093 160.3);
+  --amber: oklch(0.606 0.129 62.1);
+  --red: oklch(0.487 0.183 27.6);
+  --fog: oklch(0.972 0.003 247.9);
+  --paper: oklch(1 0 0);
+  --rule: oklch(0.885 0.008 247.9);
+  --on-ink: oklch(0.949 0.007 247.9);
+
+  --background: var(--fog);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--fog);
+  --secondary-foreground: var(--ink);
+  --muted: var(--fog);
+  --muted-foreground: oklch(0.502 0.017 254.5);
+  --accent: var(--fog);
+  --accent-foreground: var(--navy);
+  --destructive: var(--red);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--navy);
+
+  --chart-1: var(--navy);
+  --chart-2: var(--green);
+  --chart-3: var(--amber);
+  --chart-4: var(--red);
+  --chart-5: oklch(0.62 0.05 254.9);
+
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--navy);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--fog);
+  --sidebar-accent-foreground: var(--navy);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--navy);
+}
+
+.dark {
+  --ink: oklch(0.933 0.008 247.9);
+  --navy: oklch(0.638 0.106 254.9);
+  --green: oklch(0.618 0.092 160.3);
+  --amber: oklch(0.744 0.117 62.1);
+  --red: oklch(0.653 0.153 22.6);
+  --fog: oklch(0.164 0.017 254.5);
+  --paper: oklch(0.212 0.018 254.5);
+  --rule: oklch(0.318 0.017 254.5);
+  --on-ink: oklch(0.933 0.008 247.9);
+
+  --background: oklch(0.164 0.017 254.5);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: oklch(0.164 0.017 254.5);
+  --secondary: oklch(0.238 0.018 254.5);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.238 0.018 254.5);
+  --muted-foreground: oklch(0.72 0.015 247.9);
+  --accent: oklch(0.238 0.018 254.5);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --destructive-foreground: oklch(0.164 0.017 254.5);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--navy);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+}
+
+/*
+ * SURFACE MECHANISM
+ * Any element with data-surface re-points the semantic tokens, so children
+ * written with bg-background / text-foreground / border-rule invert for free.
+ */
+[data-surface="fog"] {
+  --background: var(--fog);
+  --card: var(--paper);
+}
+
+[data-surface="paper"] {
+  --background: var(--paper);
+  --card: var(--fog);
+}
+
+[data-surface="ink"] {
+  --background: oklch(0.239 0.026 254.5);
+  --foreground: oklch(0.949 0.007 247.9);
+  --card: oklch(0.283 0.026 254.5);
+  --card-foreground: oklch(0.949 0.007 247.9);
+  --muted-foreground: oklch(0.76 0.015 247.9);
+  --rule: oklch(0.36 0.024 254.5);
+  --border: oklch(0.36 0.024 254.5);
+  --navy: oklch(0.7 0.1 254.9);
+  --green: oklch(0.68 0.09 160.3);
+  --amber: oklch(0.79 0.12 62.1);
+  --red: oklch(0.7 0.15 22.6);
+  --primary: oklch(0.949 0.007 247.9);
+  --primary-foreground: oklch(0.239 0.026 254.5);
+  --ring: oklch(0.85 0.05 254.9);
+}
+
+[data-surface="navy"] {
+  --background: oklch(0.377 0.093 254.9);
+  --foreground: oklch(0.98 0.005 247.9);
+  --card: oklch(0.336 0.083 254.9);
+  --card-foreground: oklch(0.98 0.005 247.9);
+  --muted-foreground: oklch(0.85 0.03 254.9);
+  --rule: oklch(0.5 0.08 254.9);
+  --border: oklch(0.5 0.08 254.9);
+  --navy: oklch(0.98 0.005 247.9);
+  --amber: oklch(0.83 0.13 62.1);
+  --green: oklch(0.75 0.1 160.3);
+  --red: oklch(0.75 0.15 22.6);
+  --primary: oklch(0.98 0.005 247.9);
+  --primary-foreground: oklch(0.377 0.093 254.9);
+  --ring: oklch(0.98 0.005 247.9);
+}
+
+[data-surface] {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-background);
+  }
+
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-paper);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility mono-figure {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (min-width: 768px) {
+    padding-inline: 24px;
+  }
+}
+
+@utility prose-measure {
+  max-width: 68ch;
+}
+
+@utility photo-treatment {
+  filter: saturate(0.94) contrast(1.04);
+  object-fit: cover;
+}
+
+@utility card-hairline {
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-card);
+  transition:
+    border-color 150ms ease-out,
+    border-width 150ms ease-out;
+}
+
+@utility link-underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+@layer components {
+  .civic-card {
+    position: relative;
+    border: 1px solid var(--color-rule);
+    background-color: var(--color-card);
+    transition: border-color 150ms ease-out;
+  }
+  .civic-card:hover,
+  .civic-card:focus-within {
+    border-color: var(--color-navy);
+    box-shadow: inset 0 0 0 1px var(--color-navy);
+  }
+  .civic-card:hover .civic-chev,
+  .civic-card:focus-within .civic-chev {
+    transform: translateX(4px);
+  }
+  .civic-card:hover .civic-photo,
+  .civic-card:focus-within .civic-photo {
+    transform: scale(1.02);
+  }
+  .civic-chev {
+    transition: transform 150ms ease-out;
+  }
+  .civic-photo {
+    transition: transform 400ms ease-out;
+  }
+  .scrim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, oklch(0.239 0.026 254.5) 55%, transparent) 0%,
+      transparent 62%
+    );
+    pointer-events: none;
+  }
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-muted) 0%,
+      color-mix(in oklab, var(--color-muted) 60%, var(--color-paper)) 50%,
+      var(--color-muted) 100%
+    );
+    background-size: 200% 100%;
+    animation: civic-shimmer 1.6s linear infinite;
+  }
+}
+
+@keyframes civic-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes civic-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.pip-changed {
+  animation: civic-pulse 2s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
