@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services, ServiceCategory, Service } from "@/data/services";
-import { Search, Filter, CheckCircle2, Clock, DollarSign, ArrowRight, Layers } from "lucide-react";
+import { Search, Filter, CheckCircle2, Clock, DollarSign, ArrowRight, Layers, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
