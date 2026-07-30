@@ -14,6 +14,10 @@ import {
   CreditCard,
   Megaphone,
   Rss,
+  ShieldCheck,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
 } from "lucide-react";
 import { Seal, Wordmark, ArchMotif } from "./Seal";
 import { CivicLink } from "./CivicLink";
@@ -225,27 +229,57 @@ function EmergencyRibbon() {
 function OfficialNotice() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="no-print border-b border-rule bg-muted">
-      <div className="shell py-1.5">
-        <button
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          className="flex items-center gap-2 text-[13px] text-muted-foreground"
-        >
-          <Lock className="size-3.5" aria-hidden="true" />
-          An official website of the City of Meridian
-          <ChevronRight className={`size-3.5 transition-transform ${open ? "rotate-90" : ""}`} aria-hidden="true" />
-        </button>
+    <div className="no-print border-b border-border bg-surface-elevated/80 backdrop-blur-sm transition-all">
+      <div className="shell py-2">
+        <div className="flex items-center justify-between gap-4">
+          <button
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            className="group flex items-center gap-2 text-xs font-medium text-ink-muted hover:text-ink transition-colors"
+          >
+            <span className="flex items-center justify-center w-5 h-5 rounded bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors">
+              <Lock className="size-3" aria-hidden="true" />
+            </span>
+            <span>An official website of the City of Meridian</span>
+            <span className="text-accent underline underline-offset-2 ml-1 text-[11px] font-semibold flex items-center gap-1 group-hover:opacity-80">
+              Here's how you know
+              <ChevronDown className={`size-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+            </span>
+          </button>
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <CheckCircle2 className="size-3" /> Official Government Portal
+          </span>
+        </div>
+
         {open && (
-          <div className="grid gap-4 py-3 text-sm md:grid-cols-2">
-            <p>
-              <strong>Official websites use meridian.gov.</strong> A .gov address means this site is run by the
-              City of Meridian.
-            </p>
-            <p>
-              <strong>Secure sites use HTTPS.</strong> A lock icon in your browser means anything you send to
-              this site is encrypted.
-            </p>
+          <div className="mt-3 grid gap-4 py-4 px-5 bg-surface rounded-xl border border-border text-xs text-ink md:grid-cols-2 shadow-md animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="flex items-start gap-3.5 p-3 rounded-lg bg-surface-elevated/50 border border-border/60">
+              <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
+                <Building2 className="size-5" />
+              </div>
+              <div className="space-y-1">
+                <p className="font-bold text-ink text-sm flex items-center gap-1.5">
+                  Official websites use .gov
+                </p>
+                <p className="text-ink-muted leading-relaxed">
+                  A <strong>.gov</strong> web address (e.g. <code>meridian.gov</code>) means this site belongs to an official municipal government organization in the City of Meridian.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5 p-3 rounded-lg bg-surface-elevated/50 border border-border/60">
+              <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                <ShieldCheck className="size-5" />
+              </div>
+              <div className="space-y-1">
+                <p className="font-bold text-ink text-sm flex items-center gap-1.5">
+                  Secure .gov websites use HTTPS
+                </p>
+                <p className="text-ink-muted leading-relaxed">
+                  A lock symbol (<strong>🔒</strong>) or <strong>https://</strong> means you've safely connected to the official website. Any personal information you share is encrypted.
+                </p>
+              </div>
+            </div>
           </div>
         )}
       </div>
