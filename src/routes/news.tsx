@@ -95,12 +95,12 @@ function NewsPage() {
             </div>
             <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold text-accent uppercase tracking-wider mb-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-sky-400 uppercase tracking-wider mb-3">
                   <span>FEATURED PRESS RELEASE</span>
                   <span>•</span>
                   <span>{new Date(featured.publishedAt).toLocaleDateString()}</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-ink group-hover:text-accent transition-colors mb-4">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-ink group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors mb-4">
                   {featured.title}
                 </h2>
                 <p className="text-ink-muted leading-relaxed text-base mb-6">
@@ -111,7 +111,7 @@ function NewsPage() {
               <Link
                 to="/news/$slug"
                 params={{ slug: featured.slug }}
-                className="inline-flex items-center gap-2 text-accent font-bold hover:underline"
+                className="inline-flex items-center gap-2 text-blue-600 dark:text-sky-400 font-bold hover:underline"
               >
                 Read Full Announcement <ArrowRight className="w-4 h-4" />
               </Link>
@@ -129,7 +129,7 @@ function NewsPage() {
                 key={item.id}
                 to="/news/$slug"
                 params={{ slug: item.slug }}
-                className="group bg-surface border border-border rounded-xl overflow-hidden hover:border-accent/50 hover:shadow-lg transition-all flex flex-col justify-between"
+                className="group bg-surface border border-border rounded-xl overflow-hidden hover:border-blue-500/40 hover:shadow-lg transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="h-48 bg-surface-elevated overflow-hidden">
@@ -137,12 +137,12 @@ function NewsPage() {
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 text-xs text-ink-muted mb-2">
-                      <Calendar className="w-3.5 h-3.5 text-accent" />
+                      <Calendar className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
                       <span>{new Date(item.publishedAt).toLocaleDateString()}</span>
                       <span>•</span>
-                      <span className="capitalize">{item.department}</span>
+                      <span className="capitalize font-medium">{item.department}</span>
                     </div>
-                    <h3 className="text-lg font-bold text-ink group-hover:text-accent transition-colors mb-2 line-clamp-2">
+                    <h3 className="text-lg font-bold text-ink group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors mb-2 line-clamp-2">
                       {item.title}
                     </h3>
                     <p className="text-sm text-ink-muted line-clamp-3 leading-relaxed">
@@ -151,7 +151,7 @@ function NewsPage() {
                   </div>
                 </div>
 
-                <div className="p-6 pt-0 flex items-center justify-between text-xs font-semibold text-accent border-t border-border/50 mt-auto pt-4">
+                <div className="p-6 pt-0 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-sky-400 border-t border-border/50 mt-auto pt-4">
                   <span>Read Article</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>

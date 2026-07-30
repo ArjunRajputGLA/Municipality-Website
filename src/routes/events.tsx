@@ -122,7 +122,7 @@ function EventsPage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-3 left-3 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-border text-center shadow-md">
-                      <span className="block text-xs font-bold text-accent uppercase">
+                      <span className="block text-xs font-bold text-blue-600 dark:text-sky-400 uppercase">
                         {startDate.toLocaleDateString("en-US", { month: "short" })}
                       </span>
                       <span className="block text-lg font-extrabold text-ink leading-none">
@@ -137,10 +137,10 @@ function EventsPage() {
                   </div>
 
                   <div className="p-6">
-                    <span className="inline-block text-xs font-bold text-accent uppercase tracking-wider mb-2">
+                    <span className="inline-block text-xs font-bold text-blue-600 dark:text-sky-400 uppercase tracking-wider mb-2">
                       {e.category}
                     </span>
-                    <h3 className="text-lg font-bold text-ink group-hover:text-accent transition-colors mb-2 line-clamp-2">
+                    <h3 className="text-lg font-bold text-ink group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors mb-2 line-clamp-2">
                       {e.title}
                     </h3>
                     <p className="text-sm text-ink-muted line-clamp-2 mb-4 leading-relaxed">
@@ -151,13 +151,13 @@ function EventsPage() {
 
                 <div className="p-6 pt-0 space-y-2 text-xs text-ink-muted border-t border-border/50 mt-auto">
                   <div className="flex items-center gap-2 pt-4">
-                    <Clock className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 shrink-0" />
                     <span>
                       {startDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 shrink-0" />
                     <span className="truncate">{e.venueName}</span>
                   </div>
                 </div>

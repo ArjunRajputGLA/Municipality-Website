@@ -65,7 +65,7 @@ function DepartmentsPage() {
                 <div className="flex items-center gap-3 mb-3">
                   <span className="text-3xl">{d.icon || "🏛️"}</span>
                   <div>
-                    <h3 className="text-lg font-bold text-ink group-hover:text-accent transition-colors">{d.name}</h3>
+                    <h3 className="text-lg font-bold text-ink group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">{d.name}</h3>
                     <span className="text-xs text-ink-muted">Director: {d.directorName}</span>
                   </div>
                 </div>

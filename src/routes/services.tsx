@@ -180,7 +180,7 @@ function ServicesPage() {
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-ink group-hover:text-accent transition-colors mb-2">
+                  <h3 className="text-lg font-bold text-ink group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors mb-2">
                     {service.title}
                   </h3>
                   <p className="text-sm text-ink-muted line-clamp-3 mb-4 leading-relaxed">
@@ -192,7 +192,7 @@ function ServicesPage() {
                   <div className="flex items-center gap-3">
                     {service.estimatedTime && (
                       <span className="flex items-center gap-1 font-medium text-ink-muted">
-                        <Clock className="w-3.5 h-3.5 text-accent" /> {service.estimatedTime}
+                        <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" /> {service.estimatedTime}
                       </span>
                     )}
                     {service.cost && (
@@ -201,7 +201,7 @@ function ServicesPage() {
                       </span>
                     )}
                   </div>
-                  <span className="font-bold text-accent flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="font-bold text-blue-600 dark:text-sky-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                     View Details <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
