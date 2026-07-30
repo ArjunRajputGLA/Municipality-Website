@@ -7,8 +7,7 @@ export function useTheme() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem("meridian-theme") as Theme | null;
-    const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const next = stored ?? prefers;
+    const next = stored === "dark" ? "dark" : "light";
     setTheme(next);
     document.documentElement.classList.toggle("dark", next === "dark");
   }, []);
