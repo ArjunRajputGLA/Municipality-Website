@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { events, CityEvent } from "@/data/events";
-import { Calendar, MapPin, Search, Tag, CheckCircle2, Clock, Info, X } from "lucide-react";
+import { Calendar, MapPin, Search, Tag, CheckCircle2, Clock, Info, X, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/events")({
   head: () => ({
@@ -59,37 +59,40 @@ function EventsPage() {
           {/* Search & Filter */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
             <div className="relative md:col-span-6">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
               <input
                 type="text"
                 placeholder="Search events by keyword or venue..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-surface border border-border rounded-lg text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent"
+                className="w-full pl-11 pr-4 py-3 bg-surface border border-border rounded-xl text-ink text-sm placeholder:text-ink-muted/70 focus:outline-none focus:ring-2 focus:ring-accent transition-all shadow-xs"
               />
             </div>
 
-            <div className="md:col-span-3">
+            <div className="relative md:col-span-3">
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-3 bg-surface border border-border rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-accent text-sm font-medium capitalize"
+                className="w-full pl-4 pr-10 py-3 bg-surface border border-border rounded-xl text-ink text-sm font-semibold cursor-pointer appearance-none focus:outline-none focus:ring-2 focus:ring-accent shadow-xs capitalize [&>option]:bg-card [&>option]:text-ink [&>option]:py-2"
               >
                 {categories.map((c) => (
-                  <option key={c} value={c}>{c === "all" ? "All Categories" : c}</option>
+                  <option key={c} value={c} className="bg-surface text-ink py-2 font-medium capitalize">
+                    {c === "all" ? "All Categories" : c}
+                  </option>
                 ))}
               </select>
+              <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted pointer-events-none rotate-90" />
             </div>
 
             <div className="md:col-span-3 flex items-center">
-              <label className="flex items-center gap-2.5 px-4 py-3 bg-surface border border-border rounded-lg cursor-pointer text-sm font-medium text-ink w-full hover:bg-surface-elevated">
+              <label className="flex items-center gap-3 px-4 py-3 bg-surface border border-border rounded-xl cursor-pointer text-sm font-semibold text-ink w-full hover:border-accent/40 hover:bg-surface-elevated transition-all select-none shadow-xs">
                 <input
                   type="checkbox"
                   checked={freeOnly}
                   onChange={(e) => setFreeOnly(e.target.checked)}
-                  className="rounded border-border text-accent focus:ring-accent w-4 h-4"
+                  className="rounded border-border text-accent focus:ring-accent w-4 h-4 cursor-pointer accent-accent"
                 />
-                <span>Free entry only</span>
+                <span className="text-xs sm:text-sm font-semibold">Free events only</span>
               </label>
             </div>
           </div>

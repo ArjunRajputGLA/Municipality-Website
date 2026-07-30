@@ -55,29 +55,32 @@ function NewsPage() {
           {/* Search & Tag Filter Bar */}
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
               <input
                 type="text"
                 placeholder="Search press releases and announcements..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-surface border border-border rounded-lg text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent"
+                className="w-full pl-11 pr-4 py-3 bg-surface border border-border rounded-xl text-ink text-sm placeholder:text-ink-muted/70 focus:outline-none focus:ring-2 focus:ring-accent transition-all shadow-xs"
               />
             </div>
-            <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
-              {tags.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setSelectedTag(t)}
-                  className={`px-4 py-3 rounded-lg text-xs font-bold whitespace-nowrap uppercase tracking-wider transition-colors ${
-                    selectedTag === t
-                      ? "bg-accent text-accent-foreground"
-                      : "bg-surface border border-border text-ink-muted hover:text-ink"
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
+            <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
+              {tags.map((t) => {
+                const isSelected = selectedTag === t;
+                return (
+                  <button
+                    key={t}
+                    onClick={() => setSelectedTag(t)}
+                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap capitalize transition-all duration-200 ${
+                      isSelected
+                        ? "bg-accent text-accent-foreground shadow-md shadow-accent/20 border border-accent scale-[1.02]"
+                        : "bg-surface border border-border text-ink-muted hover:text-ink hover:border-accent/40 hover:bg-surface-elevated"
+                    }`}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

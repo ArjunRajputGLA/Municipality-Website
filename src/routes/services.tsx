@@ -72,69 +72,73 @@ function ServicesPage() {
           {/* Search & Filter Bar */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
             <div className="relative md:col-span-6">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
               <input
                 type="text"
                 placeholder="Search services (e.g. pothole, property tax, dog licence)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-surface border border-border rounded-lg text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent"
+                className="w-full pl-11 pr-10 py-3 bg-surface border border-border rounded-xl text-ink text-sm placeholder:text-ink-muted/70 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all shadow-xs"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-ink-muted hover:text-ink"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-ink-muted hover:text-ink bg-surface-elevated px-2 py-1 rounded-md border border-border"
                 >
                   Clear
                 </button>
               )}
             </div>
 
-            <div className="md:col-span-3 flex items-center gap-2">
-              <label className="flex items-center gap-2.5 px-4 py-3 bg-surface border border-border rounded-lg cursor-pointer text-sm font-medium text-ink w-full hover:bg-surface-elevated transition-colors">
+            <div className="md:col-span-3 flex items-center">
+              <label className="flex items-center gap-3 px-4 py-3 bg-surface border border-border rounded-xl cursor-pointer text-sm font-semibold text-ink w-full hover:border-accent/40 hover:bg-surface-elevated transition-all select-none shadow-xs">
                 <input
                   type="checkbox"
                   checked={onlineOnly}
                   onChange={(e) => setOnlineOnly(e.target.checked)}
-                  className="rounded border-border text-accent focus:ring-accent w-4 h-4"
+                  className="rounded border-border text-accent focus:ring-accent w-4 h-4 cursor-pointer accent-accent"
                 />
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   Online available only
                 </span>
               </label>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="relative md:col-span-3">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as "popular" | "alpha")}
-                className="w-full px-4 py-3 bg-surface border border-border rounded-lg text-ink focus:outline-none focus:ring-2 focus:ring-accent text-sm font-medium cursor-pointer"
+                className="w-full pl-4 pr-10 py-3 bg-surface border border-border rounded-xl text-ink text-sm font-semibold cursor-pointer appearance-none focus:outline-none focus:ring-2 focus:ring-accent shadow-xs [&>option]:bg-card [&>option]:text-ink [&>option]:py-2"
               >
-                <option value="popular">Sort by: Recommended</option>
-                <option value="alpha">Sort by: Alphabetical (A–Z)</option>
+                <option value="popular" className="bg-surface text-ink py-2">Sort by: Recommended</option>
+                <option value="alpha" className="bg-surface text-ink py-2">Sort by: Alphabetical (A–Z)</option>
               </select>
+              <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted pointer-events-none rotate-90" />
             </div>
           </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none border-b border-border mb-8">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setSelectedCategory(cat.value)}
-              className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                selectedCategory === cat.value
-                  ? "bg-accent text-accent-foreground shadow-sm"
-                  : "bg-surface-elevated text-ink-muted hover:text-ink hover:bg-surface"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        {/* Category Tabs / Pills */}
+        <div className="flex items-center gap-2.5 overflow-x-auto pb-4 scrollbar-none border-b border-border/80 mb-8">
+          {CATEGORIES.map((cat) => {
+            const isSelected = selectedCategory === cat.value;
+            return (
+              <button
+                key={cat.value}
+                onClick={() => setSelectedCategory(cat.value)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
+                  isSelected
+                    ? "bg-accent text-accent-foreground shadow-md shadow-accent/20 border border-accent scale-[1.02]"
+                    : "bg-surface border border-border text-ink-muted hover:text-ink hover:border-accent/40 hover:bg-surface-elevated"
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Results Counter */}
@@ -164,12 +168,12 @@ function ServicesPage() {
                     <span className="text-3xl">{service.icon || "🏛️"}</span>
                     <div className="flex items-center gap-1.5">
                       {service.isOnline && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                          <CheckCircle2 className="w-3 h-3" /> Online
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-xs">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-500" /> Online
                         </span>
                       )}
                       {service.isMostVisited && (
-                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20">
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shadow-xs">
                           Popular
                         </span>
                       )}
@@ -187,17 +191,17 @@ function ServicesPage() {
                 <div className="pt-4 border-t border-border/50 flex items-center justify-between text-xs text-ink-muted">
                   <div className="flex items-center gap-3">
                     {service.estimatedTime && (
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {service.estimatedTime}
+                      <span className="flex items-center gap-1 font-medium text-ink-muted">
+                        <Clock className="w-3.5 h-3.5 text-accent" /> {service.estimatedTime}
                       </span>
                     )}
                     {service.cost && (
-                      <span className="flex items-center gap-1">
-                        <DollarSign className="w-3.5 h-3.5" /> {service.cost}
+                      <span className="flex items-center gap-1 font-medium text-ink-muted">
+                        <DollarSign className="w-3.5 h-3.5 text-emerald-500" /> {service.cost}
                       </span>
                     )}
                   </div>
-                  <span className="font-semibold text-accent flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="font-bold text-accent flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                     View Details <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

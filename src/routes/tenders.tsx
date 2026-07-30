@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { tenders, Tender } from "@/data/tenders";
-import { Search, FileText, Calendar, DollarSign, ArrowRight, ShieldCheck, CheckCircle2, X } from "lucide-react";
+import { Search, FileText, Calendar, DollarSign, ArrowRight, ShieldCheck, CheckCircle2, X, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/tenders")({
   head: () => ({
@@ -45,26 +45,27 @@ function TendersPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
             <div className="relative sm:col-span-8">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
               <input
                 type="text"
                 placeholder="Search tenders by keyword or reference (e.g. TND-2026-001)..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-surface border border-border rounded-lg text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent text-sm"
+                className="w-full pl-11 pr-4 py-3 bg-surface border border-border rounded-xl text-ink text-sm placeholder:text-ink-muted/70 focus:outline-none focus:ring-2 focus:ring-accent transition-all shadow-xs"
               />
             </div>
-            <div className="sm:col-span-4">
+            <div className="relative sm:col-span-4">
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-4 py-3 bg-surface border border-border rounded-lg text-ink text-sm font-medium capitalize"
+                className="w-full pl-4 pr-10 py-3 bg-surface border border-border rounded-xl text-ink text-sm font-semibold cursor-pointer appearance-none focus:outline-none focus:ring-2 focus:ring-accent shadow-xs capitalize [&>option]:bg-card [&>option]:text-ink [&>option]:py-2"
               >
-                <option value="open">Open Tenders ({tenders.filter((t) => t.status === "open").length})</option>
-                <option value="closed">Under Evaluation / Closed</option>
-                <option value="awarded">Awarded Contracts</option>
-                <option value="all">All Tenders ({tenders.length})</option>
+                <option value="open" className="bg-surface text-ink py-2 font-medium">Open Tenders ({tenders.filter((t) => t.status === "open").length})</option>
+                <option value="closed" className="bg-surface text-ink py-2 font-medium">Under Evaluation / Closed</option>
+                <option value="awarded" className="bg-surface text-ink py-2 font-medium">Awarded Contracts</option>
+                <option value="all" className="bg-surface text-ink py-2 font-medium">All Tenders ({tenders.length})</option>
               </select>
+              <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted pointer-events-none rotate-90" />
             </div>
           </div>
         </div>
