@@ -264,14 +264,14 @@ function MegaMenu({ openIndex, setOpenIndex }: { openIndex: number | null; setOp
 
   return (
     <nav aria-label="Main" className="hidden lg:block">
-      <ul className="flex items-stretch">
+      <ul className="flex items-stretch gap-1">
         {navSections.map((section, i) => (
-          <li key={section.label}>
+          <li key={section.label} className="shrink-0">
             <button
               onClick={() => setOpenIndex(openIndex === i ? null : i)}
               aria-expanded={openIndex === i}
-              className={`flex h-14 items-center px-3 text-[15px] hover:text-navy ${
-                openIndex === i ? "border-b-[3px] border-navy text-navy" : "border-b-[3px] border-transparent"
+              className={`flex h-14 items-center px-2.5 text-sm font-medium whitespace-nowrap hover:text-navy transition-colors ${
+                openIndex === i ? "border-b-[3px] border-navy text-navy font-semibold" : "border-b-[3px] border-transparent"
               }`}
             >
               {section.label}
@@ -420,18 +420,18 @@ function Masthead() {
           <Wordmark compact />
         </CivicLink>
         <MegaMenu openIndex={openIndex} setOpenIndex={setOpenIndex} />
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setSearchOpen(true)}
             aria-label="Search this website"
-            className="flex min-h-11 min-w-11 items-center justify-center gap-2 border border-rule px-3 text-sm hover:border-navy"
+            className="flex min-h-11 min-w-11 items-center justify-center gap-2 border border-rule px-3 text-sm hover:border-navy whitespace-nowrap shrink-0"
           >
             <Search className="size-4" aria-hidden="true" />
-            <span className="hidden xl:inline text-muted-foreground">Search ⌘K</span>
+            <span className="hidden xl:inline text-muted-foreground whitespace-nowrap">Search ⌘K</span>
           </button>
           <a
             href="tel:311"
-            className="hidden min-h-11 items-center gap-2 bg-navy px-4 text-sm font-semibold text-primary-foreground md:flex"
+            className="hidden min-h-11 items-center gap-2 bg-navy px-4 text-sm font-semibold text-primary-foreground md:flex whitespace-nowrap shrink-0"
             style={{ background: "var(--navy)", color: "var(--paper)" }}
           >
             <Phone className="size-4" aria-hidden="true" />
